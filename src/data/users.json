@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "email": "admin@haberportali.example",
+    "passwordHash": "sha256:f90a786964df2b6b919bf4d253871cd2:feb98dd2a65ad6f1edbf8090ecf49a27d8c3943b502f10964f610de27b991da8",
+    "name": "Sistem Yöneticisi",
+    "nickname": "Yönetici",
+    "avatar": "",
+    "bio": "Haber Portalı baş yöneticisi",
+    "role": "admin",
+    "approvalStatus": "approved",
+    "createdAt": 1748937600000
+  },
+  {
+    "id": 2,
+    "email": "editor@haberportali.example",
+    "passwordHash": "sha256:d857344b8377ff3358f6dfabe97ec160:63b572eb89ffb9192d6a091bf6737e1e36109065cdf8191a37d2663723db5235",
+    "name": "Ayşe Demir",
+    "nickname": "Ayşe Editör",
+    "avatar": "",
+    "bio": "Gündem ve siyaset masası editörü",
+    "role": "editor",
+    "approvalStatus": "approved",
+    "createdAt": 1748939400000
+  },
+  {
+    "id": 3,
+    "email": "okur@haberportali.example",
+    "passwordHash": "sha256:7dae678ac93c589e1de997e50c0dc804:b85613bb84619e183d4dc4c171eca4c9ecd1c9191d6b910e3ab3fbd68bc661fb",
+    "name": "Demo Okur",
+    "nickname": "",
+    "avatar": "",
+    "bio": "",
+    "role": "user",
+    "approvalStatus": "approved",
+    "createdAt": 1748941200000
+  }
+]

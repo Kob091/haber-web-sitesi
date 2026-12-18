@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "name": "Güneş Eczanesi",
+    "district": "Efeler",
+    "address": "Hasanefendi Mah. 1919 Sok. No: 12",
+    "phone": "0256 212 34 56"
+  },
+  {
+    "id": 2,
+    "name": "Şifa Eczanesi",
+    "district": "Nazilli",
+    "address": "Altıntaş Mah. İstasyon Meydanı",
+    "phone": "0256 313 45 67"
+  },
+  {
+    "id": 3,
+    "name": "Sağlık Eczanesi",
+    "district": "Söke",
+    "address": "Konak Mah. Aydın Cad. No: 45",
+    "phone": "0256 518 78 90"
+  }
+]

@@ -1,0 +1,225 @@
+.main-slider-container {
+  position: relative;
+  width: 100%;
+  height: 460px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--primary-dark);
+  box-shadow: var(--shadow-md);
+}
+
+.main-swiper {
+  width: 100%;
+  height: 100%;
+}
+
+.main-swiper .swiper-wrapper,
+.main-swiper .swiper-slide {
+  height: 100%;
+}
+
+.slider-item {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  color: #fff;
+}
+
+.slider-img-wrapper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.slider-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+  transition: transform 6s ease;
+}
+
+.slider-item:hover .slider-img {
+  transform: scale(1.04);
+}
+
+.slider-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(9, 20, 38, 0.94) 0%,
+    rgba(9, 20, 38, 0.62) 38%,
+    rgba(9, 20, 38, 0.14) 70%,
+    rgba(9, 20, 38, 0.05) 100%
+  );
+}
+
+.slider-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 28px 32px 46px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.slider-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.slider-category {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--danger-color);
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 5px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  line-height: 1.25;
+}
+
+.slider-video-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.slider-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.78);
+  font-weight: 500;
+}
+
+.slider-title {
+  color: #fff;
+  font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+  font-weight: 800;
+  margin: 0;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  line-height: 1.22;
+  max-width: 92%;
+}
+
+.slider-summary {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.48;
+  color: rgba(255, 255, 255, 0.84);
+  max-width: 82%;
+}
+
+/* Oklar — sadece slider üzerine gelince yumuşak görünür */
+.main-swiper .swiper-button-prev,
+.main-swiper .swiper-button-next {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(10, 25, 46, 0.56);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.25s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.main-swiper:hover .swiper-button-prev,
+.main-swiper:hover .swiper-button-next {
+  opacity: 1;
+}
+
+.main-swiper .swiper-button-prev:hover,
+.main-swiper .swiper-button-next:hover {
+  background: rgba(18, 45, 74, 0.9);
+  transform: scale(1.06);
+}
+
+.main-swiper .swiper-button-prev::after,
+.main-swiper .swiper-button-next::after {
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+/* Pagination */
+.main-swiper .swiper-pagination {
+  text-align: left;
+  padding-left: 32px;
+  bottom: 16px !important;
+  z-index: 20;
+}
+
+.main-swiper .swiper-pagination-bullet {
+  width: 22px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.38);
+  border-radius: 2px;
+  opacity: 1;
+  transition: width 0.35s ease, background 0.3s ease;
+  margin: 0 3px !important;
+}
+
+.main-swiper .swiper-pagination-bullet:hover {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.main-swiper .swiper-pagination-bullet-active {
+  width: 44px;
+  background: var(--danger-color);
+  box-shadow: 0 0 8px rgba(220, 53, 69, 0.55);
+}
+
+@media (max-width: 992px) {
+  .main-slider-container {
+    height: 400px;
+  }
+}
+
+@media (max-width: 768px) {
+  .main-slider-container {
+    height: 320px;
+  }
+  .slider-content {
+    padding: 18px 18px 38px;
+    gap: 6px;
+  }
+  .slider-title {
+    font-size: 1.25rem;
+    max-width: 100%;
+  }
+  .slider-summary {
+    display: none;
+  }
+  .main-swiper .swiper-button-prev,
+  .main-swiper .swiper-button-next {
+    display: none;
+  }
+  .main-swiper .swiper-pagination {
+    text-align: center;
+    padding-left: 0;
+    bottom: 12px !important;
+  }
+}

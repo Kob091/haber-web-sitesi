@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "type": "success",
+    "title": "Sistem başlatıldı",
+    "desc": "Local-First IndexedDB ve JSON Server senkronizasyonu tamamlandı",
+    "createdAt": 1748937600000
+  },
+  {
+    "id": 2,
+    "type": "info",
+    "title": "Kullanıcı girişi",
+    "desc": "admin@haberportali.example (admin) giriş yaptı",
+    "createdAt": 1748941200000
+  },
+  {
+    "id": 3,
+    "type": "success",
+    "title": "Yeni haber eklendi",
+    "desc": "\"Aydın Büyükşehir'den dev altyapı hamlesi...\" haberi yayınlandı",
+    "createdAt": 1748944800000
+  },
+  {
+    "id": 4,
+    "type": "info",
+    "title": "Ayarlar güncellendi",
+    "desc": "Site genel ayarları kaydedildi",
+    "createdAt": 1748948400000
+  }
+]

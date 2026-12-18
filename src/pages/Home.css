@@ -1,0 +1,713 @@
+/* ========================
+   ANA SAYFA (HOME) — Hibrit Bento Grid
+   ======================== */
+
+.main-content {
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
+}
+
+/* ================================================================
+   BENTO GRID SİSTEMİ
+   4 sütunlu esnek grid — kartlar farklı span değerleri alabilir
+   ================================================================ */
+.bento-section {
+  padding: var(--spacing-lg) 0;
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--spacing-md);
+  grid-auto-rows: minmax(140px, auto);
+}
+
+/* Span yardımcıları */
+.bento-span-2c      { grid-column: span 2; }
+.bento-span-3c      { grid-column: span 3; }
+.bento-span-4c      { grid-column: span 4; }
+.bento-span-2r      { grid-row: span 2; }
+.bento-span-2c2r    { grid-column: span 2; grid-row: span 2; }
+
+/* ================================================================
+   HERO BÖLÜMÜ — Slider + Yan Kartlar
+   ================================================================ */
+.hero-section {
+  padding: var(--spacing-lg) 0 var(--spacing-md);
+  background: var(--bg-color);
+}
+
+.hero-bento {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr);
+  gap: var(--spacing-md);
+  align-items: stretch;
+}
+
+.hero-main {
+  min-width: 0;
+  height: 460px;
+}
+
+.hero-side-card {
+  min-width: 0;
+  height: 460px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ---- Kategori Badge ---- */
+.cat-badge {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  width: fit-content;
+  padding: 3px 9px;
+  border-radius: 4px;
+  font-size: 0.67rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.55px;
+  color: #fff;
+  white-space: nowrap;
+  line-height: 1.3;
+}
+
+.video-thumb-badge {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: rgba(10, 25, 46, 0.82);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  backdrop-filter: blur(4px);
+}
+
+/* ---- Section Header ---- */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-lg);
+  padding-bottom: var(--spacing-sm);
+  border-bottom: 3px solid var(--primary-color);
+}
+
+.section-title {
+  font-size: 1.3rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.section-more {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--primary-light);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  transition: color var(--transition-fast);
+}
+.section-more:hover { color: var(--danger-color); }
+
+/* ================================================================
+   BENTO KART VARYANTLARI
+   ================================================================ */
+
+/* --- Featured Kart (büyük, resim dominant) --- */
+.bento-card-featured {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--primary-dark);
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+.bento-card-featured:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+.bento-card-featured .card-img-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.bento-card-featured .card-img-wrap img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  transition: transform 0.8s ease;
+}
+.bento-card-featured:hover .card-img-wrap img { transform: scale(1.05); }
+
+.bento-card-featured .card-img-wrap .cat-badge {
+  position: absolute;
+  top: 12px; left: 12px;
+  z-index: 3;
+}
+
+.bento-card-featured .bento-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10, 25, 46, 0.9) 0%, rgba(10, 25, 46, 0.3) 50%, transparent 100%);
+  z-index: 2;
+}
+
+.bento-card-featured .bento-card-body {
+  position: relative;
+  z-index: 3;
+  margin-top: auto;
+  padding: var(--spacing-lg);
+  color: #fff;
+}
+
+.bento-card-featured .bento-card-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0 0 6px;
+  color: #fff;
+}
+.bento-card-featured.bento-span-2c .bento-card-title,
+.bento-card-featured.bento-span-2c2r .bento-card-title {
+  font-size: 1.4rem;
+}
+
+.bento-card-featured .bento-card-summary {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.8);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.bento-card-featured .card-meta {
+  margin-top: 8px;
+  color: rgba(255,255,255,0.6);
+}
+
+/* --- Standard Kart (beyaz arka plan) --- */
+.bento-card-standard {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-color);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+.bento-card-standard:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.bento-card-standard .card-img-wrap {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;
+  overflow: hidden;
+}
+.bento-card-standard .card-img-wrap img {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  transition: transform 0.6s ease;
+}
+.bento-card-standard:hover .card-img-wrap img { transform: scale(1.05); }
+
+.bento-card-standard .card-img-wrap .cat-badge {
+  position: absolute;
+  top: 8px; left: 8px;
+  z-index: 2;
+}
+
+.bento-card-standard .card-body {
+  padding: var(--spacing-md);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.bento-card-standard .card-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--primary-dark);
+  line-height: 1.3;
+  transition: color var(--transition-fast);
+}
+.bento-card-standard:hover .card-title { color: var(--danger-color); }
+
+.bento-card-standard .card-summary {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  margin-bottom: auto;
+  line-height: 1.5;
+}
+
+/* --- Compact / Horizontal Kart --- */
+.bento-card-compact {
+  display: flex;
+  gap: var(--spacing-md);
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--surface-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition-normal), transform var(--transition-normal);
+  align-items: center;
+}
+.bento-card-compact:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.bento-card-compact .compact-img {
+  position: relative;
+  width: 120px;
+  min-width: 120px;
+  height: 85px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.bento-card-compact .compact-img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  transition: transform 0.5s ease;
+}
+.bento-card-compact:hover .compact-img img { transform: scale(1.06); }
+
+.bento-card-compact .compact-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.bento-card-compact .compact-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--primary-dark);
+  line-height: 1.3;
+  transition: color var(--transition-fast);
+}
+.bento-card-compact:hover .compact-title { color: var(--danger-color); }
+
+.bento-card-compact .compact-summary {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* --- Küçük Kart (Sidebar) --- */
+.news-card-sm {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface-color);
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  padding: 10px 12px;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+.news-card-sm:hover {
+  transform: translateY(-1px);
+  border-color: rgba(18, 45, 74, 0.2);
+  box-shadow: var(--shadow-md);
+}
+
+.sm-img-wrap {
+  position: relative;
+  width: 112px;
+  min-width: 112px;
+  height: 100%;
+  max-height: 84px;
+  border-radius: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #e2e8f0;
+}
+.sm-img-wrap img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  transition: transform var(--transition-normal);
+}
+.news-card-sm:hover .sm-img-wrap img { transform: scale(1.06); }
+
+.sm-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  justify-content: center;
+  min-width: 0;
+  flex: 1;
+}
+
+.sm-body .card-meta {
+  margin-top: 2px;
+  font-size: 0.72rem;
+}
+
+.sm-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.32;
+  margin: 0;
+  color: var(--primary-dark);
+  transition: color var(--transition-fast);
+}
+.news-card-sm:hover .sm-title { color: var(--danger-color); }
+
+/* --- Ortak Meta --- */
+.card-meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+.meta-dot { font-weight: 700; }
+
+/* ================================================================
+   BÖLÜMLER
+   ================================================================ */
+.category-section {
+  padding: var(--spacing-xl) 0;
+}
+
+.spor-bg {
+  background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+}
+
+/* ---- Sponsorlu Kart ---- */
+.sponsored-card {
+  background: linear-gradient(135deg, #f8f4f0, #f0ebe6);
+  border: 1px solid #e0d5ca;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.sponsored-badge {
+  position: absolute;
+  top: 10px; left: 10px;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  z-index: 2;
+}
+.sponsored-img-wrap {
+  width: 100%;
+  height: 160px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.sponsored-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+.sponsored-body {
+  padding: var(--spacing-md);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+}
+.sponsored-title {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 var(--spacing-xs);
+  line-height: 1.4;
+}
+.sponsored-desc {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  margin: 0 0 var(--spacing-sm);
+}
+.sponsored-link {
+  color: var(--primary-color);
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+.sponsored-link:hover { color: var(--danger-color); }
+
+/* ---- Yazarlar ---- */
+.authors-section { padding: var(--spacing-xl) 0; }
+
+.authors-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--spacing-md);
+}
+.author-card {
+  padding: var(--spacing-lg);
+  text-align: center;
+  background: var(--surface-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+.author-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+.author-avatar {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 auto var(--spacing-sm);
+  border: 3px solid var(--bg-color);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+.author-name  { font-size: 0.9rem; margin: 0; }
+.author-role  { font-size: 0.75rem; color: var(--text-muted); }
+
+/* ---- Infinite Scroll ---- */
+.infinite-scroll-section { padding: var(--spacing-xl) 0; background: var(--bg-color); }
+
+.infinite-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-md);
+}
+
+.load-more-wrap {
+  text-align: center;
+  margin-top: var(--spacing-xl);
+  padding-bottom: var(--spacing-xl);
+}
+.load-more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--primary-color);
+  color: #fff;
+  border: none;
+  padding: 12px 32px;
+  border-radius: 30px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  box-shadow: 0 4px 15px rgba(18,45,74,0.3);
+}
+.load-more-btn:hover:not(:disabled) {
+  background: var(--primary-light);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(18,45,74,0.4);
+}
+.load-more-btn:disabled { opacity: 0.7; cursor: not-allowed; }
+
+.loading-spinner {
+  display: inline-block;
+  width: 20px; height: 20px;
+  border: 3px solid rgba(255,255,255,0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+/* ---- Line clamp yardımcısı ---- */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ========================
+   RESPONSIVE
+   ======================== */
+
+/* ---- 1200px ---- */
+@media (max-width: 1200px) {
+  .bento-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .bento-span-4c { grid-column: span 3; }
+  .authors-grid { grid-template-columns: repeat(3, 1fr); }
+  .hero-bento { grid-template-columns: minmax(0, 1.6fr) minmax(270px, 1fr); }
+}
+
+/* ---- 992px ---- */
+@media (max-width: 992px) {
+  .bento-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .bento-span-3c { grid-column: span 2; }
+  .bento-span-4c { grid-column: span 2; }
+  .bento-span-2c2r { grid-column: span 2; grid-row: span 1; }
+
+  .hero-bento {
+    grid-template-columns: 1fr;
+  }
+  .hero-main {
+    height: auto;
+  }
+  .hero-side-card {
+    height: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-sm);
+  }
+  .sm-img-wrap {
+    height: 78px;
+  }
+
+  .authors-grid { grid-template-columns: repeat(4, 1fr); }
+  .infinite-grid { grid-template-columns: 1fr; }
+}
+
+/* ---- 768px ---- */
+@media (max-width: 768px) {
+  .bento-grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+  }
+  .bento-span-2c,
+  .bento-span-3c,
+  .bento-span-4c,
+  .bento-span-2c2r { grid-column: span 1; grid-row: span 1; }
+
+  .bento-card-featured { min-height: 240px; }
+  .bento-card-featured .bento-card-title { font-size: 1.1rem !important; }
+
+  .authors-grid { grid-template-columns: repeat(3, 1fr); }
+
+  .hero-side-card {
+    grid-template-columns: 1fr;
+  }
+
+  .sponsored-card { flex-direction: column; }
+
+  .bento-section { padding: var(--spacing-md) 0; }
+  .category-section { padding: var(--spacing-lg) 0; }
+  .authors-section { padding: var(--spacing-lg) 0; }
+}
+
+/* ---- 480px ---- */
+@media (max-width: 480px) {
+  .bento-card-compact .compact-img {
+    width: 90px; min-width: 90px; height: 65px;
+  }
+  .bento-card-compact .compact-title { font-size: 0.82rem; }
+  .bento-card-featured { min-height: 200px; }
+  .authors-grid { grid-template-columns: repeat(2, 1fr); }
+  .news-card-sm { flex-direction: column; }
+  .sm-img-wrap { width: 100%; min-width: 100%; height: 140px; }
+}
+
+
+/* === Dinamik #Etiket Navigasyon Şeridi === */
+.hashtag-bar-section {
+  padding: 6px 0 4px;
+}
+
+.hashtag-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 6px 2px;
+  scrollbar-width: none;
+}
+
+.hashtag-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.hashtag-strip-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+  padding-right: 4px;
+}
+
+.hashtag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-fast);
+}
+
+.hashtag-chip span {
+  font-size: 0.68rem;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--bg-color);
+  color: var(--text-secondary);
+  font-weight: 700;
+}
+
+.hashtag-chip:hover,
+.hashtag-chip.active {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  color: #fff;
+}
+
+.hashtag-chip:hover span,
+.hashtag-chip.active span {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}

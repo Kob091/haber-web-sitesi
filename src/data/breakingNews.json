@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "time": "14:30",
+    "title": "Aydın Büyükşehir'den dev altyapı hamlesi: 500 milyon TL'lik yatırım başlıyor",
+    "slug": "/haber/aydin-altyapi-yatirimi"
+  },
+  {
+    "id": 2,
+    "time": "13:15",
+    "title": "Nazilli'de tarihi buluş: 2000 yıllık antik şehir kalıntıları gün yüzüne çıktı",
+    "slug": "/haber/nazilli-antik-sehir"
+  },
+  {
+    "id": 3,
+    "time": "12:00",
+    "title": "Kuşadası limanına dev kruvaziyer gemisi yanaştı: 5 bin turist kente akın etti",
+    "slug": "/haber/kusadasi-kruvaziyer"
+  },
+  {
+    "id": 4,
+    "time": "11:45",
+    "title": "Aydın'da zeytinyağı ihracatı yüzde 40 arttı: Avrupa pazarı büyüyor",
+    "slug": "/haber/zeytinyagi-ihracat"
+  },
+  {
+    "id": 5,
+    "time": "10:30",
+    "title": "Aydın'da incir sezonu erken açıldı: Fiyatlar üreticiyi sevindirdi",
+    "slug": "/haber/incir-sezonu"
+  }
+]

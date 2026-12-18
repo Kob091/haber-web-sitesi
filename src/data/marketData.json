@@ -1,0 +1,44 @@
+[
+  {
+    "id": "usd",
+    "label": "DOLAR",
+    "value": "45.96",
+    "change": 0.04,
+    "up": true
+  },
+  {
+    "id": "eur",
+    "label": "EURO",
+    "value": "53.39",
+    "change": -0.18,
+    "up": false
+  },
+  {
+    "id": "gbp",
+    "label": "STERLİN",
+    "value": "61.80",
+    "change": -0.22,
+    "up": false
+  },
+  {
+    "id": "gold",
+    "label": "GRAM ALTIN",
+    "value": "6.569",
+    "change": -0.91,
+    "up": false
+  },
+  {
+    "id": "bist",
+    "label": "BİST100",
+    "value": "14.035",
+    "change": -0.82,
+    "up": false
+  },
+  {
+    "id": "btc",
+    "label": "BİTCOİN",
+    "value": "67.251",
+    "change": -3.02,
+    "up": false
+  }
+]

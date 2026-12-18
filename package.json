@@ -1,0 +1,55 @@
+{
+  "name": "haber-web-sitesi",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Local-First (Dexie.js + JSON Server) mimarili modern React haber portalı, editör paneli ve Google Drive medya yönetim sistemi.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Kob091/haber-web-sitesi.git"
+  },
+  "keywords": [
+    "react",
+    "vite",
+    "news-portal",
+    "cms",
+    "dexie",
+    "local-first",
+    "google-drive-api",
+    "json-server"
+  ],
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -n vite,api -c cyan,yellow \"vite\" \"node server.cjs\"",
+    "dev:vite": "vite",
+    "server": "node server.cjs",
+    "build": "vite build",
+    "lint": "eslint .",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "concurrently": "^9.2.4",
+    "dexie": "^4.4.4",
+    "dexie-react-hooks": "^4.4.0",
+    "json-server": "^0.17.4",
+    "lucide-react": "^1.17.0",
+    "mammoth": "^1.12.1",
+    "pdfjs-dist": "^5.4.624",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6",
+    "react-image-crop": "^11.0.10",
+    "react-router-dom": "^7.16.0",
+    "swiper": "^12.2.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^4.7.0",
+    "eslint": "^10.3.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "globals": "^17.6.0",
+    "vite": "^5.4.21"
+  }
+}

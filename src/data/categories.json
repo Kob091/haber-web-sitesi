@@ -1,0 +1,50 @@
+[
+  {
+    "id": "guncel",
+    "title": "Güncel",
+    "path": "/kategori/guncel",
+    "color": "#2563eb"
+  },
+  {
+    "id": "asayis",
+    "title": "Asayiş",
+    "path": "/kategori/asayis",
+    "color": "#dc2626"
+  },
+  {
+    "id": "spor",
+    "title": "Spor",
+    "path": "/kategori/spor",
+    "color": "#16a34a"
+  },
+  {
+    "id": "ekonomi",
+    "title": "Ekonomi",
+    "path": "/kategori/ekonomi",
+    "color": "#ea580c"
+  },
+  {
+    "id": "siyaset",
+    "title": "Siyaset",
+    "path": "/kategori/siyaset",
+    "color": "#7c3aed"
+  },
+  {
+    "id": "yasam",
+    "title": "Yaşam",
+    "path": "/kategori/yasam",
+    "color": "#0891b2"
+  },
+  {
+    "id": "magazin",
+    "title": "Magazin",
+    "path": "/kategori/magazin",
+    "color": "#db2777"
+  },
+  {
+    "id": "resmi-ilanlar",
+    "title": "Resmi İlanlar",
+    "path": "/kategori/resmi-ilanlar",
+    "color": "#65a30d"
+  }
+]

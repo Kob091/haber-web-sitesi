@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "key": "siteTitle",
+    "value": "Haber Portalı"
+  },
+  {
+    "id": 2,
+    "key": "siteDesc",
+    "value": "Güncel, hızlı ve modern dijital haber platformu"
+  },
+  {
+    "id": 3,
+    "key": "maintenanceMode",
+    "value": false
+  },
+  {
+    "id": 4,
+    "key": "emailNotifs",
+    "value": true
+  },
+  {
+    "id": 5,
+    "key": "autoPublish",
+    "value": false
+  },
+  {
+    "id": 6,
+    "key": "themeColor",
+    "value": "#122d4a"
+  }
+]
